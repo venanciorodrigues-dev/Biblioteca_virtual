@@ -1,0 +1,44 @@
+<div class="pagina-emprestimo-detalhes">
+  <h1>📖 Detalhes do Empréstimo</h1>
+
+  <div class="detalhe-item">
+    <strong>Livro:</strong>
+    <span><%= @emprestimo.livro.titulo %></span>
+  </div>
+
+  <div class="detalhe-item">
+    <strong>Pessoa:</strong>
+    <span><%= @emprestimo.pessoa.nome %></span>
+  </div>
+
+  <div class="detalhe-item">
+    <strong>Data de Início:</strong>
+    <span>
+      <% if @emprestimo.data_inicio.present? %>
+        <%= @emprestimo.data_inicio.strftime("%d/%m/%Y") %>
+      <% else %>
+        -
+      <% end %>
+    </span>
+  </div>
+
+  <div class="detalhe-item">
+    <strong>Data de Devolução:</strong>
+    <span>
+      <% if @emprestimo.data_devolucao.present? %>
+        <%= @emprestimo.data_devolucao.strftime("%d/%m/%Y") %>
+      <% else %>
+        -
+      <% end %>
+    </span>
+  </div>
+
+ <div class="botoes-acao" style="margin-top: 25px;">
+  <%= link_to "Editar", edit_emprestimo_path(@emprestimo), class: "btn btn-detalhes" %>
+
+  <%= form_with(model: @emprestimo, method: :delete, data: { confirm: "Tem certeza?" }, style: "display: inline;") do %>
+    <%= submit_tag "Excluir", class: "btn btn-excluir" %>
+  <% end %>
+
+  <%= link_to "Voltar", emprestimos_path, class: "btn btn-new" %>
+</div>

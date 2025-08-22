@@ -1,0 +1,13 @@
+<% content_for :title, "Novo Livro" %>
+
+<div class="pagina-livros-novo">
+  <h1>📚 Novo Livro</h1>
+
+  <div class="form-container">
+    <%= render "form", livro: @livro %>
+  </div>
+
+  <div class="link-voltar">
+    <%= link_to "Voltar para Livros", livros_path, class: "btn btn-new" %>
+  </div>
+</div>

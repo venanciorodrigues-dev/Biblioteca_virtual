@@ -1,0 +1,18 @@
+<div class="pagina-pessoas-detalhes">
+  <h1>👤Detalhes do Usuário</h1>
+
+  <p><strong>Nome:</strong> <%= @pessoa.nome %></p>
+  <p><strong>Email:</strong> <%= @pessoa.email %></p>
+
+  <div style="margin-top: 20px; display: flex; gap: 10px;">
+    <%= link_to "Editar", edit_pessoa_path(@pessoa), class: "btn btn-edit" %>
+
+    <%= button_to "Excluir",
+          pessoa_path(@pessoa),
+          method: :delete,
+          class: "btn btn-delete",
+          form: { style: "display:inline", data: { turbo_confirm: "Tem certeza que deseja excluir esta pessoa?" } } %>
+
+    <%= link_to "Cancelar", pessoas_path, class: "btn btn-new" %>
+  </div>
+</div>

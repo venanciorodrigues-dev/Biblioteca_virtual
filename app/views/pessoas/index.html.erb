@@ -1,0 +1,31 @@
+<div class="pagina-pessoas">
+  <div class="titulo-pessoas">
+    <h1>👤Usuários</h1>
+    <%= link_to "➕Novo Usuário", new_pessoa_path, class: "btn btn-new" %>
+  </div>
+
+  <table class="tabela-pessoas">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @pessoas.each do |pessoa| %>
+        <tr>
+          <td><%= pessoa.nome %></td>
+          <td><%= pessoa.email %></td>
+          <td>
+            <%= link_to "Editar", edit_pessoa_path(pessoa), class: "btn btn-edit" %>
+            <%= link_to "Excluir", pessoa_path(pessoa),
+                  data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir esta pessoa?" },
+                  class: "btn btn-delete" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

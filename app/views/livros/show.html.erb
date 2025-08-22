@@ -1,0 +1,29 @@
+<% content_for :title, "Detalhes do Livro" %>
+
+<div class="pagina-livros-detalhes">
+  <h1>📖 Detalhes do Livro</h1>
+
+  <div class="detalhes-container">
+    <p><strong>Título:</strong> <%= @livro.titulo %></p>
+    <p><strong>Autor:</strong> <%= @livro.autor %></p>
+    <p><strong>Status:</strong> 
+      <% if @livro.status == "Disponível" %>
+        <span class="status-disponivel"><%= @livro.status %></span>
+      <% else %>
+        <span class="status-indisponivel"><%= @livro.status %></span>
+      <% end %>
+    </p>
+  </div>
+
+  <div class="botoes-acao">
+    <%= link_to "Editar", edit_livro_path(@livro), class: "btn btn-edit" %>
+
+    <%= button_to "Excluir",
+          livro_path(@livro),
+          method: :delete,
+          class: "btn btn-delete",
+          form: { style: "display:inline", data: { turbo_confirm: "Tem certeza que deseja excluir este livro?" } } %>
+
+    <%= link_to "Voltar", livros_path, class: "btn btn-new" %>
+  </div>
+</div>

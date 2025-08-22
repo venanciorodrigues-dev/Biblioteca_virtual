@@ -1,0 +1,15 @@
+<% content_for :title, "Novo Empréstimo" %>
+
+<div class="pagina-emprestimo-editar">
+  <h1>➕ Novo Empréstimo</h1>
+
+  <!-- Formulário centralizado -->
+  <div class="form-container">
+    <%= render "form", emprestimo: @emprestimo %>
+  </div>
+
+  <!-- Botão de voltar centralizado -->
+  <div class="botoes-acao" style="justify-content: center; margin-top: 20px;">
+    <%= link_to "Voltar", emprestimos_path, class: "btn btn-voltar" %>
+  </div>
+</div>

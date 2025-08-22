@@ -1,0 +1,30 @@
+<%= form_with(model: emprestimo, local: true) do |form| %>
+  <!-- Campo do Livro -->
+  <div class="form-group">
+    <%= form.label :livro, "Livro" %>
+    <%= form.text_field :livro, value: emprestimo.livro&.titulo, class: "form-control", placeholder: "Digite o título do livro" %>
+  </div>
+
+  <!-- Campo do Usuário -->
+  <div class="form-group">
+    <%= form.label :usuario, "Usuário" %>
+    <%= form.text_field :usuario, value: emprestimo.pessoa&.nome, class: "form-control", placeholder: "Digite o nome do usuário" %>
+  </div>
+
+  <!-- Data de Início -->
+  <div class="form-group">
+    <%= form.label :data_inicio, "Data início" %>
+    <%= form.date_field :data_inicio, class: "form-control", value: emprestimo.data_inicio %>
+  </div>
+
+  <!-- Data de Devolução -->
+  <div class="form-group">
+    <%= form.label :data_devolucao, "Data de devolução" %>
+    <%= form.date_field :data_devolucao, class: "form-control", value: emprestimo.data_devolucao %>
+  </div>
+
+  <!-- Botão Salvar -->
+  <div class="botoes-acao-salvar">
+    <%= form.submit "Salvar", class: "btn btn-salvar" %>
+  </div>
+<% end %>

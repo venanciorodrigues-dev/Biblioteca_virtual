@@ -1,0 +1,44 @@
+<div class="pagina-emprestimos">
+  <div class="titulo-emprestimos">
+    <h1>Empréstimos</h1>
+    <%= link_to "➕Novo Empréstimo", new_emprestimo_path, class: "btn btn-new" %>
+  </div>
+
+  <table class="tabela-emprestimos">
+    <thead>
+      <tr>
+        <th>Livro</th>
+        <th>Pessoa</th>
+        <th>Data de Início</th>
+        <th>Data de Devolução</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @emprestimos.each do |emprestimo| %>
+        <tr>
+          <td style="white-space: nowrap;"><%= emprestimo.livro.titulo %></td>
+          <td style="white-space: nowrap;"><%= emprestimo.pessoa.nome %></td>
+          <td>
+            <% if emprestimo.data_inicio.present? %>
+              <%= emprestimo.data_inicio.strftime("%d/%m/%Y") %>
+            <% else %>
+              -
+            <% end %>
+          </td>
+          <td>
+            <% if emprestimo.data_devolucao.present? %>
+              <%= emprestimo.data_devolucao.strftime("%d/%m/%Y") %>
+            <% else %>
+              -
+            <% end %>
+          </td>
+          <td style="white-space: nowrap;">
+            <%= link_to "Editar", edit_emprestimo_path(emprestimo), class: "btn btn-edit" %>
+            <%= link_to "Excluir", emprestimo, method: :delete, data: { confirm: "Tem certeza?" }, class: "btn btn-delete" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

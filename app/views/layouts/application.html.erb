@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+     <title>Biblioteca</title>
+     <%= csrf_meta_tags %>
+     <%= csp_meta_tag %>
+
+     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+     <%= javascript_importmap_tags %>
+</head>
+
+
+  <body>
+      <!-- MENU DE NAVEGAÇÃO -->
+      <% unless current_page?(root_path) %>
+        <header style="padding: 10px; background-color: #f2f2f2; margin-bottom: 20px; text-align: center;">
+    <nav>
+      <%= link_to "Início", root_path, style: "margin: 0 15px;" %>
+      <%= link_to "Livros", livros_path, style: "margin: 0 15px;" %>
+      <%= link_to "Pessoas", pessoas_path, style: "margin: 0 15px;" %>
+      <%= link_to "Empréstimos", emprestimos_path, style: "margin: 0 15px;" %>
+    </nav>
+  </header>
+
+    <% end %>
+
+    <main style="padding: 0 20px;">
+      <%= yield %>
+    </main>
+  </body>
+</html>

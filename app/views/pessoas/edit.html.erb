@@ -1,0 +1,17 @@
+<% content_for :title, "Editar Pessoa" %>
+
+<div class="pagina-pessoas-editar">
+  <h1>✏️ Editar Usuário</h1>
+
+  <div class="form-container">
+    <%= render "form", pessoa: @pessoa %>
+  </div>
+
+  <!-- Botão Excluir separado, centralizado -->
+  <div class="botoes-acao-excluir" style="text-align: center; margin-top: 20px;">
+    <%= link_to "Excluir Usuário", pessoa_path(@pessoa),
+          method: :delete,
+          data: { turbo_confirm: "Tem certeza que deseja excluir esta pessoa?" },
+          class: "btn btn-delete" %>
+  </div>
+</div>

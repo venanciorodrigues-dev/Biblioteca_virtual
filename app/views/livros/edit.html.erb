@@ -1,0 +1,35 @@
+<% content_for :title, "Editar Livro" %>
+
+<div class="pagina-livros-editar">
+  <h1>✏️ Editar Livro</h1>
+
+  <div class="form-container">
+    <%= form_with(model: @livro, local: true) do |form| %>
+      <div class="form-group">
+        <%= form.label :titulo, "Título" %>
+        <%= form.text_field :titulo, class: "form-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :autor, "Autor" %>
+        <%= form.text_field :autor, class: "form-input" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :status, "Status" %>
+        <%= form.select :status, ["Disponível", "Indisponível"], {}, class: "form-input" %>
+      </div>
+
+      <!-- Botão Salvar à esquerda ou padrão -->
+      <div class="botoes-salvar">
+        <%= form.submit "Salvar", class: "btn btn-save" %>
+      </div>
+    <% end %>
+
+    <!-- Botões Cancelar e Excluir centralizados abaixo do formulário -->
+    <div class="botoes-acao-centralizados">
+      <%= link_to "Cancelar", livros_path, class: "btn btn-new" %>
+      <%= link_to "Excluir Livro", livro_path(@livro), method: :delete, data: { turbo_confirm: "Tem certeza que deseja excluir este livro?" }, class: "btn btn-delete" %>
+    </div>
+  </div>
+</div>

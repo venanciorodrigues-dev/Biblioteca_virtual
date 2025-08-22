@@ -1,0 +1,41 @@
+<div class="pagina-livros">
+  <div class="titulo-livros">
+    <h1>📚 Livros</h1>
+    <%= link_to "➕ Novo Livro", new_livro_path, class: "btn btn-new" %>
+  </div>
+
+  <table class="tabela-livros">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @livros.each do |livro| %>
+        <tr>
+          <td><%= livro.titulo %></td>
+          <td><%= livro.autor %></td>
+          <td>
+            <% if livro.status == "Disponível" %>
+              <span class="status status-disponivel"><%= livro.status %></span>
+            <% else %>
+              <span class="status status-indisponivel"><%= livro.status %></span>
+            <% end %>
+          </td>
+          <td class="acoes">
+            <%= link_to " Editar", edit_livro_path(livro), class: "btn btn-edit" %>
+            <%= link_to " Excluir", livro_path(livro),
+                        method: :delete,
+                        data: { turbo_confirm: "Tem certeza que deseja excluir este livro?" },
+                        class: "btn btn-delete" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+ 

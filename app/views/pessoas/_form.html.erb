@@ -1,0 +1,17 @@
+<%= form_with(model: @pessoa, local: true) do |form| %>
+  <div class="form-group">
+    <%= form.label :nome, "Nome" %>
+    <%= form.text_field :nome, class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :email, "Email" %>
+    <%= form.email_field :email, class: "form-input" %>
+  </div>
+
+  <!-- Botões Salvar e Cancelar lado a lado -->
+  <div class="form-group botoes-acao" style="margin-top: 10px;">
+    <%= form.submit "Salvar", class: "btn-save" %>
+    <%= link_to "Cancelar", pessoas_path, class: "btn-cancel" %>
+  </div>
+<% end %>

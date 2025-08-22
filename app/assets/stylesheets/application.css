@@ -1,0 +1,891 @@
+/* ====================== GERAL ====================== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #09616d, #a2d5f2);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  font-family: 'Arial', sans-serif;
+}
+
+h1 {
+  color: #f2f2f2;
+}
+
+/* ====================== CAPA INICIAL ====================== */
+.capa {
+  max-width: 800px;
+  margin: 100px auto; /* centralizado vertical e horizontalmente */
+  padding: 50px 30px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.92); /* card branco semi-transparente */
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.capa h1 {
+  font-size: 42px;
+  color: #004d40;
+  margin-bottom: 20px;
+}
+
+.capa p {
+  font-size: 20px;
+  color: #00695c;
+  margin-bottom: 40px;
+}
+
+.botoes-capa {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.botoes-capa .btn {
+  min-width: 140px;
+  padding: 14px 22px;
+  font-size: 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.25s ease, background-color 0.3s;
+}
+
+.botoes-capa .btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* ====================== MENU ====================== */
+header nav {
+  text-align: center;
+}
+
+header nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #004d40;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+header nav a:hover {
+  color: #007bff;
+}
+
+/* ====================== CONTAINERS ====================== */
+.pagina-livros{
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+
+}
+.pagina-pessoas{
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+
+}
+.pagina-livros-novo{
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+
+}
+.pagina-emprestimos {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.pagina-livros-novo h1{
+  color:#222;
+
+}
+
+/* ====================== TÍTULO + BOTÃO ====================== */
+.titulo-livros,
+.titulo-pessoas,
+.titulo-emprestimos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.titulo-livros h1,
+.titulo-pessoas h1,
+.titulo-emprestimos h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #004d40;
+}
+
+/* ====================== TABELAS ====================== */
+.tabela-livros,
+.tabela-pessoas,
+.tabela-emprestimos {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tabela-livros th, .tabela-livros td,
+.tabela-pessoas th, .tabela-pessoas td,
+.tabela-emprestimos th, .tabela-emprestimos td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabela-livros th,
+.tabela-pessoas th,
+.tabela-emprestimos th {
+  background-color: #4c8391;
+  color: #fff;
+  font-weight: bold;
+}
+
+.tabela-livros tr:nth-child(even),
+.tabela-pessoas tr:nth-child(even),
+.tabela-emprestimos tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.tabela-livros tr:hover,
+.tabela-pessoas tr:hover,
+.tabela-emprestimos tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* ====================== STATUS ====================== */
+.status-disponivel {
+  background: #d4edda;
+  color: #155724;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.status-indisponivel {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* ====================== BOTÕES ====================== */
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-new {
+  background-color: #4CAF50;
+}
+
+.btn-new:hover {
+  background-color: #388E3C;
+  transform: scale(1.05);
+}
+
+.btn-edit {
+  background-color: #0099ff;
+}
+
+.btn-edit:hover {
+  background-color: #0039b3;
+  transform: scale(1.05);
+}
+
+.btn-delete {
+  background-color: #f44336;
+}
+
+.btn-delete:hover {
+  background-color: #d32f2f;
+  transform: scale(1.05);
+}
+.btn-Detalhes {
+  background-color: #0099ff;
+}
+
+.btn-Detalhes:hover {
+  background-color: #0039b3;
+  transform: scale(1.05);
+}
+.New-pessoa h1{
+  color: #222;
+}
+/* ====================== RESPONSIVO ====================== */
+@media (max-width: 768px) {
+  .titulo-livros,
+  .titulo-pessoas,
+  .titulo-emprestimos {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .tabela-livros,
+  .tabela-pessoas,
+  .tabela-emprestimos {
+    font-size: 13px;
+  }
+
+  .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .capa {
+    margin: 50px 20px;
+    padding: 40px 20px;
+  }
+
+  .capa h1 {
+    font-size: 32px;
+  }
+
+  .capa p {
+    font-size: 16px;
+  }
+
+  .botoes-capa {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+/* ====================== PAGINA EDITAR LIVRO ====================== */
+.pagina-livros-editar {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  text-align: center;
+}
+.pagina-pessoa-novo{
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.pagina-livros-editar h1 {
+  color: #004d40;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.form-container {
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* ====================== INPUTS E SELECTS ====================== */
+.form-input {
+  width: 100%;
+  padding: 6px 10px; /* reduzido para ficar igual ao status */
+  font-size: 13px; /* menor, igual ao status */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* ====================== BOTÕES ====================== */
+.botoes-acao {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.botoes-acao .btn {
+  min-width: 120px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+/* ====================== PAGINA DETALHES LIVRO ====================== */
+.pagina-livros-detalhes {
+  max-width: 600px;
+  margin: 80px auto; 
+  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.pagina-livros-detalhes h1 {
+  color: #004d40;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.detalhes-container p {
+  font-size: 15px;
+  margin-bottom: 12px;
+  text-align: left; /* mantém alinhamento dos textos */
+}
+
+.status-disponivel,
+.status-indisponivel {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.botoes-acao {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.botoes-acao .btn {
+  min-width: 120px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+pagina-pessoas-detalhes, h1{
+  text-align: center;
+}
+
+
+/* ====================== PAGINA EDITAR USUÁRIO ====================== */
+.pagina-pessoas-editar {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px 25px;
+  background: #f0f9f9; /* cor de fundo clara do cartão */
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.pagina-pessoas-editar h1 {
+  color: #004d40;
+  font-size: 26px;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.pagina-pessoas-detalhes {
+  max-width: 600px;
+  margin: 80px auto; /* centralizado vertical e horizontal */
+  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.pagina-pessoas-detalhes h1{
+  color: #222;
+}
+
+.pagina-pessoa-novo h1 {
+  color: #222;
+}
+
+
+/* ====================== FORMULÁRIO ====================== */
+.form-container {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* ====================== BOTÃO SALVAR ====================== */
+.botoes-salvar {
+  display: flex;
+  justify-content: flex-start; /* deixa o Salvar à esquerda */
+  margin-bottom: 25px;
+}
+
+.btn-save {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-save:hover {
+  background-color: #0056b3;
+}
+
+/* ====================== BOTÕES CANCELAR E EXCLUIR ====================== */
+
+.btn-new {
+  background-color: #4CAF50;
+  color: rgb(255, 255, 255);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-new:hover {
+  background-color: #388E3C;
+}
+
+.btn-delete {
+  background-color: #f44336;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-delete:hover {
+  background-color: #d32f2f;
+}
+
+
+/* ====================== PAGINA DETALHES LIVRO ====================== */
+.pagina-livros-detalhes {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.pagina-livros-detalhes h1 {
+  color: #004d40;
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.detalhes-container p {
+  font-size: 15px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.status-disponivel,
+.status-indisponivel {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* ====================== PAGINA EDITAR PESSOA ====================== */
+.pagina-pessoas-editar {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px 25px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.pagina-pessoas-editar h1 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  font-weight: bold;
+  color: #004d40;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ====================== FORMULÁRIO ====================== */
+.form-container {
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 22px; /* espaço entre campos */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ====================== BOTÕES ====================== */
+.botoes-acao {
+  display: flex;
+  justify-content: flex-start; /* botão alinhado à esquerda */
+  margin-top: 15px; /* espaço entre Email e botão */
+  flex-wrap: wrap;
+}
+
+.btn-save {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-save:hover {
+  background-color: #0056b3;
+}
+
+.btn-new {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.btn-new:hover {
+  background-color: #388E3C;
+}
+
+.btn-delete {
+  background-color: #f44336;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.btn-delete:hover {
+  background-color: #d32f2f;
+}
+/* ====================== BOTÕES CANCELAR E EXCLUIR ====================== */
+.botoes-acao-centralizados {
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente */
+  gap: 30px; /* aumenta a distância entre os botões */
+  margin-top: 20px; /* espaço entre formulário e esses botões */
+  flex-wrap: wrap;
+}
+
+.btn-new {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.btn-new:hover {
+  background-color: #388E3C;
+}
+
+.btn-delete {
+  background-color: #f44336;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.btn-delete:hover {
+  background-color: #d32f2f;
+}
+/* ====================== RESPONSIVO ====================== */
+@media (max-width: 768px) {
+  .botoes-acao {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-input {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .btn-save,
+  .btn-new,
+  .btn-delete {
+    width: 100%;
+    font-size: 15px;
+    padding: 10px 0;
+  }
+}
+/*======================Criar novo usuário================*/
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Container dos botões lado a lado */
+.botoes-acao {
+  display: flex;
+  justify-content: flex-start; /* Alinha à esquerda */
+  gap: 10px; /* Espaço entre os botões */
+}
+
+/* Botão Salvar azul */
+.btn-save {
+  padding: 8px 16px;
+  background-color: #007BFF; /* azul */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-save:hover {
+  background-color: #0056b3;
+}
+
+/* Botão Cancelar verde */
+.btn-cancel {
+  padding: 8px 16px;
+  background-color: #28a745; /* verde */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-cancel:hover {
+  background-color: #1e7e34;
+}
+
+
+/* ====================== Emprestimo ====================== */
+.pagina-emprestimo-editar {
+  max-width: 450px;       /* diminuiu de 600px para 450px */
+  margin: 60px auto;      /* centralizado vertical e horizontal, menos espaço */
+  padding: 20px 15px;     /* diminuiu padding */
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.pagina-emprestimo-editar h1 {
+  color: #222;
+  text-align: center;
+  margin-bottom: 20px;   /* menor espaçamento */
+}
+
+/* ====================== BOTÕES ====================== */
+.botoes-acao {
+  display: flex;
+  justify-content: center; /* centraliza os botões */
+  gap: 20px;               /* separa eles */
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  transition: 0.3s;
+  cursor: pointer;
+  color: #fff;
+  min-width: 120px; /* deixa todos com largura parecida */
+  text-align: center;
+}
+
+/* Botão detalhes */
+.btn-detalhes {
+  background-color: #007bff;
+}
+.btn-detalhes:hover {
+  background-color: #0056b3;
+}
+
+/* Botão voltar */
+.btn-voltar {
+  background-color: #4CAF50;
+}
+.btn-voltar:hover {
+  background-color: #388E3C;
+}
+
+/* Botão Salvar à esquerda */
+.botoes-acao-salvar {
+  display: flex;
+  justify-content: flex-start; /* alinha à esquerda */
+  margin-top: 15px;            /* espaço em relação ao campo de data */
+}
+
+.btn-salvar {
+  background-color: #007bff;
+}
+.btn-salvar:hover {
+  background-color: #0056b3;
+}
+/* Botão Excluir */
+.btn-excluir {
+  background-color: #f44336; /* vermelho */
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  min-width: 120px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.btn-excluir:hover {
+  background-color: #d32f2f; /* vermelho escuro ao passar o mouse */
+}
+
+/*================Detalhe do empretimo============*/
+.pagina-emprestimo-detalhes {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 25px 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.pagina-emprestimo-detalhes h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.detalhe-item {
+  display: flex;
+  justify-content: flex-start; /* alinhamento horizontal */
+  gap: 15px; /* espaço entre título e valor */
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.detalhe-item strong {
+  width: 150px; /* largura fixa para alinhar todos os títulos */
+  font-weight: bold;
+}
+
+.botoes-acao {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.pagina-emprestimo-detalhes h1{
+  color: #222;
+}

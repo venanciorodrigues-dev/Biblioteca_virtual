@@ -1,0 +1,15 @@
+<% content_for :title, "Novo Usuário" %>
+
+<div class="pagina-pessoa-novo">
+  <h1>👤 Criar Novo Usuário</h1>
+
+  <!-- Formulário centralizado -->
+  <div class="form-container">
+    <%= render "form", pessoa: @pessoa %>
+  </div>
+
+  <!-- Botões -->
+  <div class="botoes-acao">
+    <%= link_to "Cancelar", pessoas_path, class: "btn btn-cancelar" %>
+  </div>
+</div>

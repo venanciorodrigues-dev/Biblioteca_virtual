@@ -1,0 +1,16 @@
+<% content_for :title, "Editar Empréstimo" %>
+
+<div class="pagina-emprestimo-editar">
+  <h1>✏️ Editar Empréstimo</h1>
+
+  <!-- Formulário -->
+  <div class="form-container">
+    <%= render "form", emprestimo: @emprestimo %>
+  </div>
+
+  <!-- Botões de navegação -->
+  <div class="botoes-acao">
+    <%= link_to "Detalhes", @emprestimo, class: "btn btn-detalhes" %>
+    <%= link_to "Voltar", emprestimos_path, class: "btn btn-voltar" %>
+  </div>
+</div>

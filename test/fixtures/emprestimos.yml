@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  livro: one
+  pessoa: one
+  data_emprestimo: 2025-08-18
+  data_devolucao: 2025-08-18
+
+two:
+  livro: two
+  pessoa: two
+  data_emprestimo: 2025-08-18
+  data_devolucao: 2025-08-18
